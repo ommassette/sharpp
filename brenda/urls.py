@@ -18,6 +18,6 @@ from django.contrib import admin
 from django.urls import path, include
 
 urlpatterns = [
-    path('msimamizi/', admin.site.urls),
+    path('@msimamizisharp/', admin.site.urls),
     path('', include('app.urls')),
 ]
