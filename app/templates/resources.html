@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Resources, Sharp Perceptions{% endblock %}
+
+{% block meta_description %}{{ site_settings.resources_meta_description }}{% endblock %}
+
+{% block og_title %}Resources, Sharp Perceptions{% endblock %}
+
+{% block og_description %}{{ site_settings.resources_meta_description }}{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'resources.css' %}">
+{% endblock %}
+
+{% block content %}
+  <header class="page-header">
+    <div class="container">
+      <h1 class="page-title">{{ site_settings.resources_page_title }}</h1>
+      <p class="page-intro">{{ site_settings.resources_page_intro }}</p>
+    </div>
+  </header>
+
+  <section class="resources-body">
+    <div class="container">
+
+      <section class="resource-group" aria-labelledby="rg-support">
+        <h2 id="rg-support" class="resource-group-title">If you need support now</h2>
+        <ul class="resource-list">
+          <li>
+            <a class="resource-link" href="tel:1199">
+              <span class="resource-item-title">Kenya Red Cross, 1199</span>
+              <span class="resource-item-desc">Toll-free crisis line, staffed 24 hours a day.</span>
+            </a>
+          </li>
+          <li>
+            <a class="resource-link" href="tel:+254722178177">
+              <span class="resource-item-title">Befrienders Kenya, +254 722 178 177</span>
+              <span class="resource-item-desc">Confidential emotional support by trained volunteers, any hour.</span>
+            </a>
+          </li>
+          <li>
+            <a class="resource-link" href="tel:999">
+              <span class="resource-item-title">Emergency Services, 999</span>
+              <span class="resource-item-desc">If you or someone else is in immediate physical danger.</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="resource-group" aria-labelledby="rg-reading">
+        <h2 id="rg-reading" class="resource-group-title">Reading we recommend</h2>
+        <ul class="resource-list">
+          {% for book in readings %}
+          <li>
+            <a class="resource-link"
+               href="{{ book.url }}"
+               {% if book.open_in_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %}>
+              <span class="resource-item-title">{{ book.title }}</span>
+              <span class="resource-item-desc">{{ book.description }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+
+    </div>
+  </section>
+{% endblock %}

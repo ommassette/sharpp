@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}Sharp Perceptions, Clinical Psychology{% endblock %}
+
+{% block content %}
+  <header class="hero">
+    <div class="container">
+      <div class="row align-items-center g-5">
+
+        <div class="col-lg-6 order-2 order-lg-1 hero-copy">
+          <h1 class="hero-title">{{ site_settings.hero_title }}</h1>
+          <p class="hero-subtext">{{ site_settings.hero_subtext }}</p>
+        </div>
+
+        <div class="col-lg-6 order-1 order-lg-2 text-center">
+          <div class="hero-portrait">
+            {% if site_settings.hero_image %}
+            <img
+              src="{{ site_settings.hero_image.url }}"
+              alt="{{ site_settings.hero_image_alt }}"
+              class="hero-img"
+              loading="eager"
+              onerror="this.style.display='none'; this.closest('.hero-portrait').classList.add('no-img');">
+            {% endif %}
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <section class="excellence-section" aria-labelledby="excellence-title">
+    <div class="container">
+
+      <h2 id="excellence-title" class="excellence-title">
+        {{ site_settings.excellence_title }}
+      </h2>
+
+      <ul class="excellence-logos" role="list">
+        {% for logo in credential_logos %}
+        <li class="excellence-logo">
+          <img src="{{ logo.image.url }}" alt="{{ logo.alt_text }}" loading="lazy">
+        </li>
+        {% endfor %}
+      </ul>
+
+      <div class="excellence-copy">
+        <p>{{ site_settings.excellence_body_one }}</p>
+        <p>{{ site_settings.excellence_body_two }}</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="testimonials-section" aria-label="Client testimonials">
+    <div class="container">
+      <div class="testimonials-carousel" data-carousel aria-roledescription="carousel">
+
+        <div class="testimonial-stage" data-carousel-stage aria-live="polite">
+          {% for item in testimonials %}
+          <figure class="testimonial{% if forloop.first %} is-active{% endif %}">
+            <blockquote class="testimonial-quote">
+              <p>{{ item.quote }}</p>
+            </blockquote>
+            <figcaption class="testimonial-author">
+              {{ item.author_name }} <span class="testimonial-role">{{ item.author_role }}</span>
+            </figcaption>
+          </figure>
+          {% endfor %}
+        </div>
+
+        <div class="testimonials-controls">
+          <button class="testimonial-next" type="button" data-carousel-next
+                  aria-label="Show the next testimonial">
+            Next story <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </button>
+
+          <div class="testimonial-dots">
+            {% for item in testimonials %}
+            <button class="testimonial-dot{% if forloop.first %} is-active{% endif %}"
+                    type="button"
+                    data-carousel-dot
+                    aria-label="Show testimonial {{ forloop.counter }} of {{ testimonials|length }}"
+                    {% if forloop.first %}aria-current="true"{% endif %}></button>
+            {% endfor %}
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section" aria-labelledby="faq-title">
+    <div class="container">
+
+      <h2 id="faq-title" class="faq-title">{{ site_settings.faq_heading }}</h2>
+
+      <div class="accordion faq-accordion" id="faqAccordion">
+        {% for faq in faqs %}
+        <div class="accordion-item faq-item">
+          <h3 class="accordion-header" id="faqHeading-{{ faq.slug }}">
+            <button class="accordion-button faq-button{% if not faq.is_open_by_default %} collapsed{% endif %}"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faqCollapse-{{ faq.slug }}"
+                    aria-expanded="{% if faq.is_open_by_default %}true{% else %}false{% endif %}"
+                    aria-controls="faqCollapse-{{ faq.slug }}">
+              {{ faq.question }}
+            </button>
+          </h3>
+          <div id="faqCollapse-{{ faq.slug }}"
+               class="accordion-collapse collapse{% if faq.is_open_by_default %} show{% endif %}"
+               aria-labelledby="faqHeading-{{ faq.slug }}"
+               data-bs-parent="#faqAccordion">
+            <div class="accordion-body faq-body">
+              <p>{{ faq.answer }}</p>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+    </div>
+  </section>
+{% endblock %}

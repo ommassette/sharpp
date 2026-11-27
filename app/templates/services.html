@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Services &amp; Pricing, Sharp Perceptions{% endblock %}
+
+{% block meta_description %}{{ site_settings.services_meta_description }}{% endblock %}
+
+{% block og_title %}Services &amp; Pricing, Sharp Perceptions{% endblock %}
+
+{% block og_description %}{{ site_settings.services_meta_description }}{% endblock %}
+
+{% block content %}
+  <header class="page-hero">
+    <div class="container">
+      <h1 class="page-hero-title">{{ site_settings.services_hero_title }}</h1>
+      <p class="page-hero-subtext">{{ site_settings.services_hero_subtext }}</p>
+    </div>
+  </header>
+
+  <section class="services-section" aria-labelledby="services-title">
+    <div class="container">
+
+      <h2 id="services-title" class="services-title">{{ site_settings.services_section_title }}</h2>
+
+      <div class="services-table-wrap">
+        <table class="services-table">
+          <caption class="visually-hidden">
+            {{ site_settings.services_table_caption }}
+          </caption>
+
+          <thead>
+            <tr>
+              <th scope="col" class="col-service">{{ site_settings.services_col_service_label }}</th>
+              <th scope="col" class="col-duration">{{ site_settings.services_col_duration_label }}</th>
+              <th scope="col" class="col-price">{{ site_settings.services_col_price_label }}</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for service in services %}
+            <tr class="{% if service.row_style and service.row_style != 'default' %}row-{{ service.row_style }}{% endif %}">
+              <th scope="row">{{ service.name }}</th>
+              <td data-label="{{ site_settings.services_col_duration_label }}">{{ service.duration }}</td>
+              <td data-label="{{ site_settings.services_col_price_label }}">{{ service.pricing }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="service-details-title" class="visually-hidden">{{ site_settings.services_details_sr_title }}</h2>
+
+      <div class="accordion service-acc" id="serviceAcc">
+        {% for service in services %}
+        <div class="accordion-item service-acc-item">
+          <h3 class="accordion-header" id="svcHeading-{{ service.slug }}">
+            <button class="accordion-button service-acc-button{% if not service.is_open_by_default %} collapsed{% endif %}"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#svcCollapse-{{ service.slug }}"
+                    aria-expanded="{% if service.is_open_by_default %}true{% else %}false{% endif %}"
+                    aria-controls="svcCollapse-{{ service.slug }}">
+              <span class="service-acc-head">
+                <span class="service-acc-name">{{ service.name }}</span>
+              </span>
+            </button>
+          </h3>
+          <div id="svcCollapse-{{ service.slug }}"
+               class="accordion-collapse collapse{% if service.is_open_by_default %} show{% endif %}"
+               aria-labelledby="svcHeading-{{ service.slug }}"
+               data-bs-parent="#serviceAcc">
+            <div class="accordion-body service-acc-body">
+              {% if service.summary_one %}
+              <p>{{ service.summary_one }}</p>
+              {% endif %}
+              {% if service.summary_two %}
+              <p>{{ service.summary_two }}</p>
+              {% endif %}
+              {% if service.practical_details %}
+              <p>
+                {% if service.practical_lead %}<strong>{{ service.practical_lead }}</strong> {% endif %}{{ service.practical_details }}
+              </p>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+    </div>
+  </section>
+{% endblock %}
+
+{% block extra_scripts %}
+  <a class="services-cta-float" href="{% url 'contact' %}">
+    <i class="bi bi-calendar2-check me-2" aria-hidden="true"></i>
+    Book a Session
+  </a>
+{% endblock %}

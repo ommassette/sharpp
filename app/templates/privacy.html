@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Privacy Policy, Sharp Perceptions | Westlands, Nairobi{% endblock %}
+
+{% block meta_description %}Privacy Policy for Sharp Perceptions clinical psychology, self-development, and counselling practice in Westlands, Nairobi, Kenya.{% endblock %}
+
+{% block og_title %}Privacy Policy, Sharp Perceptions{% endblock %}
+
+{% block og_description %}Learn how Sharp Perceptions collects, safeguards, and processes personal and clinical inquiry information in accordance with Kenya's Data Protection Act.{% endblock %}
+
+{% block content %}
+  <header class="page-hero">
+    <div class="container">
+      <h1 class="page-hero-title">Privacy Policy</h1>
+      <p class="page-hero-subtext">
+        How Sharp Perceptions protects your personal information, confidentiality, and digital privacy.
+      </p>
+    </div>
+  </header>
+
+  <section class="py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <p class="text-muted mb-4"><strong>Effective Date:</strong> January 1, 2026</p>
+
+          <h2 class="h4 mt-4">1. Who We Are</h2>
+          <p>
+            Sharp Perceptions is a clinical psychology, self-development, and counselling practice led by
+            Brenda Jepkorir Sharp and operating in {{ site_settings.location|default:"Westlands, Nairobi, Kenya" }}.
+            We are committed to safeguarding your privacy and complying with the Kenya Data Protection Act, 2019,
+            as well as professional clinical confidentiality standards.
+          </p>
+
+          <h2 class="h4 mt-4">2. Information We Collect</h2>
+          <p>We collect only the information necessary to respond to inquiries, schedule sessions, and deliver care:</p>
+          <ul>
+            <li><strong>Booking &amp; Contact Details:</strong> Your phone number, email address, and selected therapy or counselling services submitted through our booking form.</li>
+            <li><strong>Communication Records:</strong> Messages you send directly via email, phone, or WhatsApp when arranging appointments.</li>
+            <li><strong>Technical &amp; Cookie Data:</strong> Essential session and CSRF security cookies required for the website to function safely, plus optional preference cookies if you consent.</li>
+          </ul>
+
+          <h2 class="h4 mt-4">3. How We Use Your Information</h2>
+          <ul>
+            <li>To contact you regarding session availability, fees, and intake preparation.</li>
+            <li>To provide clinical psychology, self-development, and counselling services in person or online.</li>
+            <li>To maintain website security, prevent abuse, and honour your cookie preferences.</li>
+          </ul>
+
+          <h2 class="h4 mt-4">4. Clinical Confidentiality &amp; Legal Limits</h2>
+          <p>
+            All personal and clinical disclosures are treated as strictly confidential. Information is never sold,
+            rented, or shared for marketing purposes. Disclosure without consent occurs only where required by
+            Kenyan law or where there is an immediate, serious risk of harm to you or another person.
+          </p>
+
+          <h2 class="h4 mt-4">5. Data Storage &amp; Security</h2>
+          <p>
+            Booking submissions and administrative records are stored on secured servers protected by encrypted
+            HTTPS connections, access controls, and strict authentication safeguards. Records are retained only
+            for as long as required by clinical governance and Kenyan statutory obligations.
+          </p>
+
+          <h2 class="h4 mt-4">6. Cookies &amp; Your Choices</h2>
+          <p>
+            Strictly necessary cookies keep forms and security protections active. Optional analytics or experience
+            cookies are disabled unless you accept them. You can review or change your cookie preferences at any
+            time using the <strong>Cookie Settings</strong> link in the footer.
+          </p>
+
+          <h2 class="h4 mt-4">7. Your Rights</h2>
+          <p>
+            Under the Kenya Data Protection Act, 2019, you have the right to request access to, correction of,
+            or deletion of your personal contact records, subject to mandatory clinical record-keeping laws.
+          </p>
+
+          <h2 class="h4 mt-4">8. Contact Us</h2>
+          <p>
+            For privacy questions or data requests, reach us at
+            <a href="mailto:{{ site_settings.email|default:'hello@sharpperceptions.co.ke' }}">{{ site_settings.email|default:"hello@sharpperceptions.co.ke" }}</a>
+            or call <a href="tel:{{ site_settings.phone_link|default:'+254722178177' }}">{{ site_settings.phone_display|default:"+254 722 178 177" }}</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,3228 @@
+/* ============================================================
+   SHARP PERCEPTIONS — GLOBAL STYLESHEET
+   ============================================================ */
+
+
+/* ============================================================
+   1. DESIGN TOKENS
+   ============================================================ */
+:root {
+  --cream:  #fef5ce;
+  --teal:   #93d2cd;
+  --indigo: #504989;
+
+  --indigo-dark: #443d78;
+  --teal-light:  #a9dfdb;
+
+  --footer-bg:           #544787;
+  --footer-text:         #fbe6a2;
+  --footer-text-bright:  #fdf2c9;
+
+  --cream-dark: #faecba;
+}
+
+
+/* ============================================================
+   2. BASE
+   ============================================================ */
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--indigo);
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+
+/* ============================================================
+   3. NAVBAR
+   ============================================================ */
+.site-nav {
+  background-color: var(--teal);
+  transition: box-shadow .25s ease;
+}
+
+.site-nav.is-scrolled {
+  box-shadow: 0 6px 20px rgba(80, 73, 137, .16);
+}
+
+.site-nav .navbar-brand {
+  color: var(--indigo);
+  font-weight: 700;
+  letter-spacing: -.01em;
+  font-size: 1.15rem;
+}
+
+.site-nav .navbar-brand .brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--indigo);
+  color: var(--teal);
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: .85rem;
+  margin-right: .55rem;
+}
+
+.site-nav .nav-link {
+  color: var(--indigo);
+  font-weight: 500;
+  opacity: .88;
+  transition: opacity .15s ease;
+}
+
+.site-nav .nav-link:hover,
+.site-nav .nav-link:focus {
+  color: var(--indigo);
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+
+.site-nav .navbar-toggler {
+  border-color: var(--indigo);
+  border-radius: .5rem;
+  padding: .3rem .5rem;
+}
+
+.site-nav .navbar-toggler:focus {
+  box-shadow: 0 0 0 .2rem rgba(80, 73, 137, .25);
+}
+
+.site-nav .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23504989' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.btn-book {
+  background-color: var(--indigo);
+  color: var(--cream);
+  font-weight: 600;
+  border: 0;
+  border-radius: 999px;
+  padding: .55rem 1.35rem;
+  transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+
+.btn-book:hover,
+.btn-book:focus-visible {
+  background-color: var(--indigo-dark);
+  color: var(--cream);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(80, 73, 137, .3);
+}
+
+
+/* ============================================================
+   4. EMERGENCY BAR
+   ============================================================ */
+.emergency-bar {
+  background-color: var(--indigo);
+  color: var(--cream);
+  font-size: .875rem;
+  padding-block: .65rem;
+}
+
+.emergency-bar strong {
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+
+.emergency-bar a {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.emergency-bar a:hover {
+  color: var(--teal);
+}
+
+.pulse-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e2725b;
+  margin-right: .5rem;
+  vertical-align: middle;
+  animation: pulse 1.9s infinite;
+}
+
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(226, 114, 91, .65); }
+  70%  { box-shadow: 0 0 0 9px rgba(226, 114, 91, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(226, 114, 91, 0); }
+}
+
+.btn-emergency {
+  background-color: var(--teal);
+  color: var(--indigo);
+  font-weight: 700;
+  border: 0;
+  border-radius: 999px;
+  padding: .45rem 1.15rem;
+  white-space: nowrap;
+  transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+
+.btn-emergency:hover,
+.btn-emergency:focus-visible {
+  background-color: var(--teal-light);
+  color: var(--indigo);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .2);
+}
+.brand-logo,
+.footer-brand-logo {
+  filter: brightness(0) invert(1);
+}
+
+/* ============================================================
+   5. HERO
+   ============================================================ */
+.hero {
+  padding-block: clamp(2.5rem, 6vw, 5.5rem);
+}
+
+.hero-title {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  color: var(--indigo);
+  font-size: clamp(2.05rem, 4.4vw, 3.5rem);
+  line-height: 1.12;
+  letter-spacing: -.02em;
+  margin: 0 0 1.25rem;
+}
+
+.hero-subtext {
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  line-height: 1.75;
+  color: var(--indigo);
+  opacity: .82;
+  max-width: 34rem;
+  margin: 0;
+}
+
+.hero-portrait {
+  width: clamp(250px, 34vw, 420px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 9px solid var(--teal);
+  background: linear-gradient(160deg, #93d2cd 0%, #6fbdb8 45%, #504989 100%);
+  box-shadow: 0 26px 50px rgba(80, 73, 137, .18);
+  margin-inline: auto;
+}
+
+.hero-portrait .hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+}
+
+.hero-portrait.no-img {
+  position: relative;
+}
+
+.hero-portrait.no-img::after {
+  content: "SP";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(3rem, 7vw, 5rem);
+  color: var(--cream);
+  letter-spacing: .02em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy,
+  .hero-portrait {
+    animation: rise .7s cubic-bezier(.22, .8, .3, 1) both;
+  }
+
+  .hero-portrait {
+    animation-delay: .12s;
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ============================================================
+   6. SECTION: COMPASSIONATE CARE, PROVEN CLINICAL EXCELLENCE
+   ============================================================ */
+.excellence-section {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+
+.excellence-title {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  color: var(--indigo);
+  font-size: clamp(1.6rem, 3vw, 2.45rem);
+  line-height: 1.2;
+  letter-spacing: -.015em;
+  text-align: center;
+  text-wrap: balance;
+  margin: 0 auto clamp(2rem, 4vw, 3rem);
+  max-width: 22ch;
+}
+
+.excellence-logos {
+  list-style: none;
+  margin: 0 0 clamp(2.25rem, 4.5vw, 3.25rem);
+  padding-block: clamp(1.75rem, 4vw, 3.25rem);
+  padding-inline: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+}
+
+.excellence-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.excellence-logo img {
+  display: block;
+  height: clamp(52px, 6.5vw, 84px);
+  width: auto;
+  max-width: 230px;
+  object-fit: contain;
+  filter: grayscale(1) contrast(1.05);
+  opacity: .55;
+  transition: filter .3s ease, opacity .3s ease, transform .3s ease;
+}
+
+.excellence-logo:hover img,
+.excellence-logo:focus-within img {
+  filter: grayscale(0) contrast(1);
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+.excellence-copy {
+  max-width: 48rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.excellence-copy p {
+  font-size: clamp(.98rem, 1.1vw, 1.05rem);
+  line-height: 1.8;
+  color: var(--indigo);
+  opacity: .82;
+  text-wrap: pretty;
+  margin: 0 0 1.15rem;
+}
+
+.excellence-copy p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 575.98px) {
+  .excellence-logos {
+    gap: 2rem 2.5rem;
+    padding-block: 1.5rem;
+  }
+
+  .excellence-logo img {
+    height: 42px;
+    max-width: 150px;
+  }
+}
+
+
+/* ============================================================
+   7. SECTION: TESTIMONIALS — click-to-advance carousel
+   ============================================================ */
+.testimonials-section {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+  background-color: var(--cream-dark);
+}
+
+.testimonials-carousel {
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+.testimonial-stage {
+  display: grid;
+  cursor: pointer;
+  text-align: center;
+}
+
+.testimonial {
+  grid-area: 1 / 1;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity .5s ease, transform .5s ease;
+  will-change: opacity, transform;
+}
+
+.testimonial.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.testimonial.is-leaving {
+  visibility: visible;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity .26s ease, transform .26s ease;
+}
+
+.testimonial-quote {
+  margin: 0 0 1.1rem;
+  padding: 0;
+  border: 0;
+}
+
+.testimonial-quote p {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-weight: 500;
+  font-size: clamp(1.2rem, 1.9vw, 1.55rem);
+  line-height: 1.6;
+  letter-spacing: -.005em;
+  color: var(--indigo);
+  opacity: .9;
+  text-wrap: pretty;
+  margin: 0;
+}
+
+.testimonial-quote p::before {
+  content: "\201C";
+  display: block;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 2.4em;
+  line-height: .6;
+  opacity: .25;
+  margin-bottom: .35em;
+}
+
+.testimonial-author {
+  font-size: .9rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--indigo);
+  opacity: .8;
+}
+
+.testimonial-role {
+  display: block;
+  margin-top: .3rem;
+  font-weight: 500;
+  font-size: .78rem;
+  letter-spacing: .06em;
+  text-transform: none;
+  opacity: .65;
+}
+
+.testimonials-controls {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.testimonial-next {
+  background: transparent;
+  border: 0;
+  padding: .35rem .25rem;
+  font-size: .85rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--indigo);
+  opacity: .7;
+  border-radius: .35rem;
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.testimonial-next i {
+  font-size: .95em;
+  transition: transform .2s ease;
+}
+
+.testimonial-next:hover,
+.testimonial-next:focus-visible {
+  opacity: 1;
+}
+
+.testimonial-next:hover i {
+  transform: translateX(3px);
+}
+
+.testimonial-next:focus-visible,
+.testimonial-dot:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 4px;
+}
+
+.testimonial-dots {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+}
+
+.testimonial-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--indigo);
+  opacity: .25;
+  transition: width .25s ease, opacity .25s ease;
+}
+
+.testimonial-dot.is-active {
+  width: 22px;
+  opacity: .8;
+}
+
+.testimonial-dot:hover {
+  opacity: .55;
+}
+
+@media (max-width: 575.98px) {
+  .testimonial-quote p {
+    font-size: 1.15rem;
+    line-height: 1.62;
+  }
+
+  .testimonial-quote p::before {
+    font-size: 2em;
+    margin-bottom: .3em;
+  }
+}
+
+
+/* ============================================================
+   8. SECTION: FAQs
+   ============================================================ */
+.faq-section {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+
+.faq-title {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  color: var(--indigo);
+  font-size: clamp(1.6rem, 3vw, 2.45rem);
+  line-height: 1.2;
+  letter-spacing: -.015em;
+  text-align: center;
+  text-wrap: balance;
+  margin: 0 auto clamp(2rem, 4vw, 3rem);
+}
+
+.faq-accordion {
+  max-width: 46rem;
+  margin-inline: auto;
+
+  --bs-accordion-bg: transparent;
+  --bs-accordion-border-width: 0;
+  --bs-accordion-border-radius: 0;
+  --bs-accordion-inner-border-radius: 0;
+
+  --bs-accordion-btn-bg: transparent;
+  --bs-accordion-btn-color: var(--indigo);
+  --bs-accordion-active-bg: transparent;
+  --bs-accordion-active-color: var(--indigo);
+  --bs-accordion-btn-focus-box-shadow: none;
+  --bs-accordion-btn-padding-y: 1.3rem;
+  --bs-accordion-btn-padding-x: 0;
+
+  --bs-accordion-body-padding-y: 0;
+  --bs-accordion-body-padding-x: 0;
+
+  --bs-accordion-btn-icon: none;
+  --bs-accordion-btn-active-icon: none;
+}
+
+.faq-item {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(80, 73, 137, .16);
+}
+
+.faq-item:first-child {
+  border-top: 1px solid rgba(80, 73, 137, .16);
+}
+
+.faq-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  line-height: 1.45;
+  text-align: left;
+  border-radius: 0;
+  transition: color .2s ease;
+}
+
+.faq-button:hover {
+  color: var(--indigo-dark);
+}
+
+.faq-button:focus {
+  box-shadow: none;
+}
+
+.faq-button:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 4px;
+}
+
+.faq-button::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  margin-left: 0;
+  border-radius: 50%;
+  background-color: var(--teal);
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23504989'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+  background-size: 13px 13px;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: transform .3s ease, background-color .3s ease;
+}
+
+.faq-button:not(.collapsed)::after {
+  transform: rotate(180deg);
+  background-color: var(--teal-light);
+}
+
+.faq-body {
+  padding: 0 0 1.4rem;
+  font-size: clamp(.96rem, 1.1vw, 1.02rem);
+  line-height: 1.8;
+  color: var(--indigo);
+  opacity: .82;
+  text-wrap: pretty;
+}
+
+.faq-body p {
+  margin: 0;
+}
+
+@media (max-width: 575.98px) {
+  .faq-button {
+    gap: 1rem;
+    font-size: 1rem;
+  }
+
+  .faq-button::after {
+    width: 26px;
+    height: 26px;
+    background-size: 11px 11px;
+  }
+
+  .faq-body {
+    font-size: .96rem;
+    line-height: 1.72;
+  }
+}
+
+
+/* ============================================================
+   9. FOOTER
+   ============================================================ */
+.site-footer {
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  padding-block: clamp(2.75rem, 6vw, 4.5rem) 0;
+  margin-top: 0;
+  font-size: .95rem;
+  line-height: 1.6;
+}
+
+.footer-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  color: var(--footer-text);
+  text-decoration: none;
+  transition: opacity .2s ease;
+}
+
+.footer-brand-link:hover,
+.footer-brand-link:focus-visible {
+  color: var(--footer-text);
+  opacity: .85;
+}
+
+.footer-brand-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--footer-text);
+  color: var(--footer-bg);
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: .95rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.footer-brand-name {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  line-height: 1.2;
+}
+
+@media (min-width: 992px) {
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    height: 100%;
+  }
+}
+
+.footer-heading {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--footer-text);
+  opacity: .7;
+  margin: 0 0 1.1rem;
+}
+
+.footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+}
+
+.footer-list a {
+  color: var(--footer-text);
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.footer-list a:hover,
+.footer-list a:focus-visible {
+  color: var(--footer-text-bright);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+
+.footer-list a:focus-visible,
+.footer-brand-link:focus-visible {
+  outline: 2px solid var(--footer-text-bright);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.footer-emergency {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+}
+
+.footer-emergency-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: .5rem;
+  border-radius: 50%;
+  background-color: #e2725b;
+  vertical-align: middle;
+}
+
+.footer-contact li {
+  display: flex;
+  align-items: flex-start;
+  gap: .65rem;
+}
+
+.footer-contact i {
+  flex: 0 0 auto;
+  font-size: .9em;
+  line-height: 1.6;
+  color: var(--footer-text);
+  opacity: .65;
+}
+
+.footer-contact a {
+  overflow-wrap: anywhere;
+}
+
+.footer-bottom {
+  margin-top: clamp(2.25rem, 5vw, 3.5rem);
+  padding-block: 1.25rem 1.5rem;
+  border-top: 1px solid rgba(251, 230, 162, .2);
+}
+
+.footer-copyright {
+  margin: 0;
+  font-size: .82rem;
+  color: var(--footer-text);
+  opacity: .65;
+}
+
+@media (max-width: 575.98px) {
+  .site-footer {
+    font-size: .92rem;
+  }
+
+  .footer-list {
+    gap: .55rem;
+  }
+
+  .footer-copyright {
+    text-align: center;
+  }
+}
+
+
+/* ============================================================
+   10. FOOTER FLOWER BAND
+   Sits on the cream page, directly above the footer.
+   The SVG has internal padding above and below the petals,
+   so background-size is zoomed in (170%) to crop that padding
+   out and let the petals fill the full band height.
+   ============================================================ */
+.footer-flower-band {
+  width: 100%;
+  height: clamp(90px, 13vw, 180px);
+  background-image: url("flower.svg");
+  background-repeat: repeat-x;
+  background-position: center center;
+  background-size: auto 170%;
+  opacity: 0.12;
+  pointer-events: none;
+
+  display: block;
+  margin: 0 0 -1px 0;    /* negative bottom margin kills any sub-pixel seam */
+  padding: 0;
+}
+
+
+/* ============================================================
+   11. FLOATING WHATSAPP CTA
+   ============================================================ */
+.whatsapp-float {
+  position: fixed;
+  top: 50%;
+  right: 1.25rem;
+  transform: translateY(-50%);
+  z-index: 1040;
+
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  text-decoration: none;
+  border-radius: 999px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.whatsapp-float-label {
+  background-color: var(--indigo);
+  color: var(--cream);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+  line-height: 1;
+  padding: .6rem .95rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(80, 73, 137, .25);
+  transition: transform .25s ease, background-color .25s ease;
+}
+
+.whatsapp-float-btn {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background-color: #25d366;
+  color: #ffffff;
+  font-size: 1.55rem;
+  line-height: 1;
+  box-shadow: 0 8px 22px rgba(37, 211, 102, .38);
+  transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease;
+}
+
+.whatsapp-float:hover .whatsapp-float-label,
+.whatsapp-float:focus-visible .whatsapp-float-label {
+  background-color: var(--indigo-dark);
+  transform: translateX(-3px);
+}
+
+.whatsapp-float:hover .whatsapp-float-btn,
+.whatsapp-float:focus-visible .whatsapp-float-btn {
+  background-color: #1ebe5b;
+  transform: scale(1.06);
+  box-shadow: 0 10px 26px rgba(37, 211, 102, .48);
+}
+
+.whatsapp-float:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 5px;
+}
+
+@media (max-width: 575.98px) {
+  .whatsapp-float {
+    right: .9rem;
+    gap: 0;
+  }
+
+  .whatsapp-float-label {
+    display: none;
+  }
+
+  .whatsapp-float-btn {
+    width: 48px;
+    height: 48px;
+    font-size: 1.4rem;
+  }
+}
+
+
+/* ============================================================
+   12. REDUCED MOTION
+   (consolidated — all transition/animation killers in one place)
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .site-nav,
+  .btn-book,
+  .btn-emergency,
+  .excellence-logo img,
+  .testimonial,
+  .testimonial.is-leaving,
+  .testimonial-dot,
+  .testimonial-next,
+  .testimonial-next i,
+  .faq-button,
+  .faq-button::after,
+  .footer-brand-link,
+  .footer-list a,
+  .whatsapp-float-label,
+    .service-acc-button,
+  .service-acc-button::after,
+  .whatsapp-float-btn {
+    transition: none;
+    
+  }
+
+  .testimonial,
+  .testimonial.is-leaving {
+    transform: none;
+  }
+
+  .pulse-dot {
+    animation: none;
+  }
+}
+/* ============================================================
+   13. RETURN TO TOP
+   ============================================================ */
+.back-to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.5rem;
+  z-index: 1039;                 /* just below the WhatsApp CTA */
+
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--indigo);
+  color: var(--cream);
+  font-size: 1.1rem;
+  line-height: 1;
+  box-shadow: 0 6px 18px rgba(80, 73, 137, .3);
+
+  /* Hidden until scrolling starts */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  pointer-events: none;
+
+  transition: opacity .3s ease, transform .3s ease,
+              background-color .2s ease, color .2s ease, visibility .3s ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+}
+
+.back-to-top:hover,
+.back-to-top:focus-visible {
+  background-color: var(--teal);
+  color: var(--indigo);
+}
+
+.back-to-top:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 4px;
+}
+
+@media (max-width: 575.98px) {
+  .back-to-top {
+    right: .9rem;
+    bottom: 1.1rem;
+    width: 42px;
+    height: 42px;
+    font-size: 1rem;
+  }
+}
+/* ============================================================
+   14. ABOUT PAGE
+   ============================================================ */
+
+/* ---- 14.1 Navbar active state ---- */
+.site-nav .nav-link.is-active {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+
+/* ---- 14.2 Shared eyebrow label ---- */
+.section-eyebrow {
+  display: inline-block;
+  margin: 0 0 .85rem;
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--indigo);
+  opacity: .6;
+}
+
+/* ---- 14.3 About hero (indigo) ---- */
+.about-hero {
+  background-color: var(--indigo);
+  color: var(--cream);
+  text-align: center;
+  padding-block: clamp(4rem, 9vw, 7rem);
+}
+
+.about-hero-title {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  margin: 0 0 1.1rem;
+  text-wrap: balance;
+}
+
+.about-hero-subtext {
+  max-width: 40rem;
+  margin-inline: auto;
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  line-height: 1.75;
+  color: var(--cream);
+  opacity: .82;
+  text-wrap: pretty;
+}
+
+/* ---- 14.4 Intro (cream, centred) ---- */
+.about-intro {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+
+.about-intro-inner {
+  max-width: 46rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.about-intro-title {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  color: var(--indigo);
+  font-size: clamp(1.6rem, 3vw, 2.45rem);
+  line-height: 1.2;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+  margin: 0 0 clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.about-intro-text {
+  margin: 0;
+  font-size: clamp(1rem, 1.15vw, 1.08rem);
+  line-height: 1.8;
+  color: var(--indigo);
+  opacity: .82;
+  text-wrap: pretty;
+}
+
+/* ---- 14.5 Three pillars ---- */
+.about-pillars {
+  padding-block: 0 clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.pillar-card {
+  height: 100%;
+  padding: clamp(1.5rem, 2.6vw, 2.15rem);
+  background-color: var(--cream-dark);
+  border: 1px solid rgba(80, 73, 137, .08);
+  border-radius: 1.25rem;
+}
+
+.pillar-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 1.25rem;
+  border-radius: 50%;
+  background-color: var(--teal);
+  color: var(--indigo);
+  font-size: 1.25rem;
+}
+
+.pillar-title {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  font-size: clamp(1.2rem, 1.6vw, 1.4rem);
+  line-height: 1.3;
+  color: var(--indigo);
+  margin: 0 0 .9rem;
+}
+
+.pillar-text {
+  margin: 0 0 1.1rem;
+  font-size: .96rem;
+  line-height: 1.75;
+  color: var(--indigo);
+  opacity: .82;
+  text-wrap: pretty;
+}
+
+.pillar-text:last-child {
+  margin-bottom: 0;
+}
+
+.pillar-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+}
+
+.pillar-list li {
+  position: relative;
+  padding-left: 1.15rem;
+  font-size: .92rem;
+  line-height: 1.6;
+  color: var(--indigo);
+  opacity: .8;
+}
+
+.pillar-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .6em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--indigo);
+}
+
+/* Numbered "How the Practice Works" steps */
+.pillar-steps {
+  list-style: none;
+  counter-reset: step;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .95rem;
+}
+
+.pillar-steps li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 2.35rem;
+  font-size: .92rem;
+  line-height: 1.6;
+  color: var(--indigo);
+  opacity: .82;
+}
+
+.pillar-steps li strong {
+  font-weight: 600;
+}
+
+.pillar-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background-color: var(--indigo);
+  color: var(--cream);
+  font-size: .72rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ---- 14.6 Meet Brenda ---- */
+.meet-brenda {
+  background-color: var(--cream-dark);
+  padding-block: clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.meet-brenda-title {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  font-size: clamp(1.8rem, 3.4vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -.015em;
+  color: var(--indigo);
+  margin: 0 0 .9rem;
+  text-wrap: balance;
+}
+
+.meet-brenda-tagline {
+  margin: 0;
+  max-width: 30rem;
+  font-size: .95rem;
+  line-height: 1.7;
+  color: var(--indigo);
+  opacity: .75;
+}
+
+.meet-brenda-portrait {
+  width: clamp(220px, 28vw, 330px);
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 8px solid var(--teal);
+  background: linear-gradient(160deg, #93d2cd 0%, #6fbdb8 45%, #504989 100%);
+  box-shadow: 0 26px 50px rgba(80, 73, 137, .18);
+
+  /* starting state for the slide-in from the right */
+  opacity: 0;
+  transform: translateX(70px);
+  transition: opacity .8s ease, transform .8s cubic-bezier(.22, .8, .3, 1);
+  will-change: opacity, transform;
+}
+
+.meet-brenda-portrait.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+.meet-brenda-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.meet-brenda-portrait.no-img {
+  position: relative;
+}
+
+.meet-brenda-portrait.no-img::after {
+  content: "SP";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  color: var(--cream);
+  letter-spacing: .02em;
+}
+
+@media (min-width: 992px) {
+  .meet-brenda-portrait {
+    margin-left: auto;
+    margin-right: 0;
+  }
+}
+
+.meet-brenda-copy {
+  max-width: 48rem;
+  margin: clamp(2rem, 4vw, 2.75rem) auto 0;
+  text-align: center;
+}
+
+.meet-brenda-copy p {
+  margin: 0 0 1.15rem;
+  font-size: clamp(.98rem, 1.1vw, 1.05rem);
+  line-height: 1.8;
+  color: var(--indigo);
+  opacity: .82;
+  text-wrap: pretty;
+}
+
+.meet-brenda-copy p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---- 14.7 CTA ---- */
+.about-cta {
+  background-color: var(--teal);
+  padding-block: clamp(3rem, 6vw, 4.5rem);
+  text-align: center;
+}
+
+.about-cta-title {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  line-height: 1.2;
+  letter-spacing: -.015em;
+  color: var(--indigo);
+  margin: 0 0 .8rem;
+  text-wrap: balance;
+}
+
+.about-cta-text {
+  max-width: 34rem;
+  margin: 0 auto 1.7rem;
+  font-size: clamp(.98rem, 1.1vw, 1.05rem);
+  line-height: 1.7;
+  color: var(--indigo);
+  opacity: .8;
+  text-wrap: pretty;
+}
+
+.btn-about-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .75rem 1.75rem;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--indigo);
+  color: var(--cream);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+
+.btn-about-cta:hover,
+.btn-about-cta:focus-visible {
+  background-color: var(--indigo-dark);
+  color: var(--cream);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(80, 73, 137, .3);
+}
+
+.btn-about-cta:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 4px;
+}
+
+/* ---- 14.8 Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .meet-brenda-portrait,
+  .btn-about-cta {
+    transition: none;
+  }
+
+  .meet-brenda-portrait {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* ============================================================
+   15. SERVICES PAGE
+   ============================================================ */
+
+/* ---- 15.1 Shared page hero (same treatment as .about-hero) ---- */
+.page-hero {
+  background-color: var(--indigo);
+  color: var(--cream);
+  text-align: center;
+  padding-block: clamp(4rem, 9vw, 7rem);
+}
+
+.page-hero-title {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  margin: 0 0 1.1rem;
+  text-wrap: balance;
+}
+
+.page-hero-subtext {
+  max-width: 40rem;
+  margin-inline: auto;
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  line-height: 1.75;
+  color: var(--cream);
+  opacity: .82;
+  text-wrap: pretty;
+}
+
+/* ---- 15.2 Services & pricing ---- */
+.services-section {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+
+.services-title {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  color: var(--indigo);
+  font-size: clamp(1.6rem, 3vw, 2.45rem);
+  line-height: 1.2;
+  letter-spacing: -.015em;
+  text-align: center;
+  text-wrap: balance;
+  margin: 0 auto clamp(2rem, 4vw, 3rem);
+}
+
+.services-table-wrap {
+  max-width: 52rem;
+  margin-inline: auto;
+  border-radius: .85rem;
+  overflow: hidden;
+  box-shadow: 0 1px 0 rgba(80, 73, 137, .06);
+}
+
+.services-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  color: var(--indigo);
+  text-align: left;
+}
+
+/* Header row — deep purple */
+.services-table thead th {
+  padding: 1rem 1.35rem;
+  background-color: #584685;
+  color: #fdf2c9;
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  border: 0;
+  white-space: nowrap;
+}
+
+.services-table .col-duration {
+  width: 28%;
+}
+
+.services-table .col-price {
+  width: 28%;
+  text-align: right;
+}
+
+/* Body cells */
+.services-table tbody th,
+.services-table tbody td {
+  padding: 1.15rem 1.35rem;
+  border: 0;
+  vertical-align: baseline;
+  font-weight: 400;
+}
+
+/* Alternating stripes */
+.services-table tbody tr:nth-child(odd) {
+  background-color: #fdfeff;
+}
+
+.services-table tbody tr:nth-child(even) {
+  background-color: #daf0f3;
+}
+
+/* Service name */
+.services-table tbody th {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  line-height: 1.35;
+  letter-spacing: -.005em;
+}
+
+/* Duration */
+.services-table tbody td[data-label="Duration"] {
+  font-size: .95rem;
+  color: var(--indigo);
+  opacity: .78;
+  white-space: nowrap;
+}
+
+/* Price */
+.services-table tbody td[data-label="Pricing"] {
+  text-align: right;
+  font-weight: 600;
+  font-size: clamp(.98rem, 1.2vw, 1.08rem);
+  white-space: nowrap;
+}
+
+/* ---- 15.3 Stacked layout on small screens ---- */
+@media (max-width: 767.98px) {
+  .services-table thead {
+    display: none;
+  }
+
+  .services-table,
+  .services-table tbody,
+  .services-table tr,
+  .services-table th,
+  .services-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .services-table tbody tr {
+    padding-block: 1.25rem;
+  }
+
+  .services-table tbody th,
+  .services-table tbody td {
+    padding: 0 1.35rem;
+    border: 0;
+  }
+
+  .services-table tbody th {
+    margin-bottom: .6rem;
+    font-size: 1.05rem;
+  }
+
+  .services-table tbody td[data-label] {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: .2rem;
+    white-space: normal;
+  }
+
+  .services-table tbody td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--indigo);
+    opacity: .55;
+  }
+
+  .services-table tbody td[data-label="Pricing"] {
+    text-align: right;
+  }
+}
+
+/* ---- 15.4 Floating centre CTA ---- */
+.services-cta-float {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translateX(-50%);
+  z-index: 1038;                  /* below back-to-top (1039) and WhatsApp (1040) */
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .8rem 1.7rem;
+  border-radius: 999px;
+  background-color: var(--indigo);
+  color: var(--cream);
+  font-weight: 600;
+  font-size: .95rem;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+
+  box-shadow: 0 10px 28px rgba(80, 73, 137, .38);
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+
+.services-cta-float:hover,
+.services-cta-float:focus-visible {
+  background-color: var(--indigo-dark);
+  color: var(--cream);
+  transform: translateX(-50%) translateY(-2px);
+  box-shadow: 0 14px 32px rgba(80, 73, 137, .45);
+}
+
+.services-cta-float:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 4px;
+}
+
+/* Keep the footer copyright clear of the floating CTA */
+body:has(.services-cta-float) .footer-bottom {
+  padding-bottom: 5.5rem;
+}
+
+@media (max-width: 575.98px) {
+  .services-cta-float {
+    bottom: 1.1rem;
+    padding: .72rem 1.35rem;
+    font-size: .88rem;
+  }
+}
+
+/* ---- 15.5 Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .services-table tbody tr,
+  .services-cta-float {
+    transition: none;
+  }
+
+  .services-cta-float:hover,
+  .services-cta-float:focus-visible {
+    transform: translateX(-50%);
+  }
+}
+/* ============================================================
+   16. SERVICES ACCORDION
+   ============================================================ */
+.service-acc {
+  max-width: 52rem;
+  margin: clamp(2.75rem, 5vw, 3.75rem) auto 0;
+
+  --bs-accordion-bg: transparent;
+  --bs-accordion-border-width: 0;
+  --bs-accordion-border-radius: 0;
+  --bs-accordion-inner-border-radius: 0;
+
+  --bs-accordion-btn-bg: transparent;
+  --bs-accordion-btn-color: var(--indigo);
+  --bs-accordion-active-bg: transparent;
+  --bs-accordion-active-color: var(--indigo);
+  --bs-accordion-btn-focus-box-shadow: none;
+  --bs-accordion-btn-padding-y: 0;
+  --bs-accordion-btn-padding-x: 0;
+
+  --bs-accordion-body-padding-y: 0;
+  --bs-accordion-body-padding-x: 0;
+
+  --bs-accordion-btn-icon: none;
+  --bs-accordion-btn-active-icon: none;
+}
+
+.service-acc-item {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(80, 73, 137, .16);
+}
+
+.service-acc-item:first-child {
+  border-top: 1px solid rgba(80, 73, 137, .16);
+}
+
+.service-acc-button {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1.35rem;
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  line-height: 1.4;
+  text-align: left;
+  border-radius: 0;
+  transition: color .2s ease;
+}
+
+.service-acc-button:hover {
+  color: var(--indigo-dark);
+}
+
+.service-acc-button:focus {
+  box-shadow: none;
+}
+
+.service-acc-button:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 4px;
+}
+
+.service-acc-button::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  margin-left: 0;
+  border-radius: 50%;
+  background-color: var(--teal);
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23504989'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+  background-size: 13px 13px;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: transform .3s ease, background-color .3s ease;
+}
+
+.service-acc-button:not(.collapsed)::after {
+  transform: rotate(180deg);
+  background-color: var(--teal-light);
+}
+
+.service-acc-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.service-acc-name {
+  min-width: 0;
+}
+
+.service-acc-meta {
+  flex: 0 0 auto;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--indigo);
+  opacity: .65;
+  white-space: nowrap;
+}
+
+.service-acc-body {
+  padding: 0 0 1.5rem;
+  font-size: clamp(.96rem, 1.1vw, 1.02rem);
+  line-height: 1.8;
+  color: var(--indigo);
+  opacity: .82;
+  text-wrap: pretty;
+}
+
+.service-acc-body p {
+  margin: 0 0 1rem;
+}
+
+.service-acc-body p:last-child {
+  margin-bottom: 0;
+}
+
+.service-acc-body strong {
+  font-weight: 600;
+  color: var(--indigo);
+  opacity: .95;
+}
+
+@media (max-width: 575.98px) {
+  .service-acc-button {
+    gap: .9rem;
+    padding-block: 1.15rem;
+    font-size: 1rem;
+  }
+
+  .service-acc-button::after {
+    width: 26px;
+    height: 26px;
+    background-size: 11px 11px;
+  }
+
+  .service-acc-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .3rem;
+  }
+
+  .service-acc-meta {
+    font-size: .78rem;
+    white-space: normal;
+  }
+
+  .service-acc-body {
+    font-size: .96rem;
+    line-height: 1.72;
+    padding-bottom: 1.35rem;
+  }
+}
+
+
+/* ============================================================
+   RESOURCES PAGE — Sharp Perceptions
+   Flat, centred, single column. No cards, no shadows, no tiles.
+   Depends on styles.css for tokens, nav, emergency bar,
+   footer, flower band, WhatsApp CTA, back-to-top.
+   ============================================================ */
+
+
+/* ---------- Page header ---------- */
+.page-header {
+  padding-block: clamp(3rem, 6vw, 5rem) clamp(2rem, 4vw, 3rem);
+  text-align: center;
+}
+
+.page-eyebrow {
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--indigo);
+  opacity: .6;
+  margin: 0 0 .9rem;
+}
+
+.page-title {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  color: var(--indigo);
+  font-size: clamp(2.05rem, 4.2vw, 3.1rem);
+  line-height: 1.12;
+  letter-spacing: -.02em;
+  max-width: 22ch;
+  margin: 0 auto 1.35rem;
+  text-wrap: balance;
+}
+
+.page-intro {
+  max-width: 38rem;
+  margin-inline: auto;
+  font-size: clamp(1.05rem, 1.25vw, 1.15rem);
+  line-height: 1.75;
+  color: var(--indigo);
+  opacity: .82;
+  text-wrap: pretty;
+}
+
+
+/* ---------- Resources body ---------- */
+.resources-body {
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.resources-body .container {
+  max-width: 42rem;
+}
+
+
+/* ---------- Groups ---------- */
+.resource-group + .resource-group {
+  margin-top: clamp(3rem, 5.5vw, 4.5rem);
+}
+
+.resource-group-title {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: .86rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--indigo);
+  opacity: .6;
+  text-align: center;
+  margin: 0 0 1.4rem;
+}
+
+
+/* ---------- List ---------- */
+.resource-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+.resource-list > li + li {
+  border-top: 1px solid rgba(80, 73, 137, .15);
+}
+
+
+/* ---------- Item ---------- */
+.resource-link {
+  display: block;
+  padding-block: 1.5rem;
+  color: var(--indigo);
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.resource-link:hover,
+.resource-link:focus-visible {
+  color: var(--indigo-dark);
+}
+
+.resource-link:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 4px;
+  border-radius: 0;
+}
+
+.resource-link:hover .resource-item-title,
+.resource-link:focus-visible .resource-item-title {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1.5px;
+}
+
+.resource-item-title {
+  display: block;
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  font-size: clamp(1.15rem, 1.6vw, 1.3rem);
+  line-height: 1.4;
+  margin-bottom: .45rem;
+}
+
+.resource-item-desc {
+  display: block;
+  max-width: 34rem;
+  margin-inline: auto;
+  font-size: clamp(1rem, 1.15vw, 1.05rem);
+  line-height: 1.65;
+  opacity: .72;
+  text-wrap: pretty;
+}
+
+
+/* ---------- Small screens ---------- */
+@media (max-width: 575.98px) {
+  .resource-link {
+    padding-block: 1.35rem;
+  }
+
+  .resource-item-title {
+    font-size: 1.12rem;
+  }
+
+  .resource-item-desc {
+    font-size: .98rem;
+  }
+}
+
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .resource-link {
+    transition: none;
+  }
+}
+/* ============================================================
+   CONTACT PAGE — Sharp Perceptions
+   Two-step booking form. Flat, no cards, no shadows.
+   Depends on styles.css for tokens, nav, emergency bar,
+   footer, flower band, WhatsApp CTA, back-to-top.
+   ============================================================ */
+
+
+/* ---------- Page header ---------- */
+.page-header {
+  padding-block: clamp(3rem, 6vw, 5rem) clamp(2rem, 4vw, 3rem);
+  text-align: center;
+}
+
+.page-eyebrow {
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--indigo);
+  opacity: .6;
+  margin: 0 0 .9rem;
+}
+
+.page-title {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  color: var(--indigo);
+  font-size: clamp(2.05rem, 4.2vw, 3.1rem);
+  line-height: 1.12;
+  letter-spacing: -.02em;
+  max-width: 22ch;
+  margin: 0 auto 1.35rem;
+  text-wrap: balance;
+}
+
+.page-intro {
+  max-width: 38rem;
+  margin-inline: auto;
+  font-size: clamp(1.05rem, 1.25vw, 1.15rem);
+  line-height: 1.75;
+  color: var(--indigo);
+  opacity: .82;
+  text-wrap: pretty;
+}
+
+
+/* ---------- Form shell ---------- */
+.booking-body {
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.booking-wrap {
+  max-width: 42rem;
+  margin-inline: auto;
+}
+
+
+/* ---------- Progress ---------- */
+.booking-progress {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.booking-step-label {
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--indigo);
+  opacity: .6;
+  margin: 0 0 .9rem;
+  text-align: center;
+}
+
+.booking-progress-track {
+  height: 2px;
+  background-color: rgba(80, 73, 137, .15);
+  overflow: hidden;
+}
+
+.booking-progress-fill {
+  display: block;
+  height: 100%;
+  background-color: var(--indigo);
+  transition: width .35s ease;
+}
+
+
+/* ---------- Step headings ---------- */
+.booking-step-heading {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  color: var(--indigo);
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  line-height: 1.25;
+  letter-spacing: -.015em;
+  margin: 0 0 .85rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.booking-step-heading:focus {
+  outline: none;
+}
+
+.booking-step-note {
+  text-align: center;
+  font-size: .98rem;
+  line-height: 1.65;
+  color: var(--indigo);
+  opacity: .72;
+  max-width: 34rem;
+  margin: 0 auto clamp(1.75rem, 3vw, 2.25rem);
+  text-wrap: pretty;
+}
+
+
+/* ---------- Service list ---------- */
+.service-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.service-list > li + li {
+  border-top: 1px solid rgba(80, 73, 137, .15);
+}
+
+.service-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1.15rem;
+  cursor: pointer;
+}
+
+/* Hide the native checkbox, draw a square instead */
+.service-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.service-box {
+  position: relative;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid rgba(80, 73, 137, .45);
+  background-color: transparent;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+
+.service-input:checked + .service-box {
+  border-color: var(--indigo);
+  background-color: var(--indigo);
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fef5ce'%3e%3cpath d='M13.5 4.5l-6.5 7-3.5-3.5' stroke='%23fef5ce' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3e%3c/svg%3e");
+  background-size: 12px 12px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.service-input:focus-visible + .service-box {
+  outline: 2px solid var(--indigo);
+  outline-offset: 3px;
+}
+
+.service-item:hover .service-box {
+  border-color: var(--indigo);
+}
+
+.service-text {
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+  min-width: 0;
+}
+
+.service-name {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  font-size: clamp(1.05rem, 1.4vw, 1.15rem);
+  line-height: 1.35;
+  color: var(--indigo);
+}
+
+.service-meta {
+  font-size: .88rem;
+  line-height: 1.5;
+  color: var(--indigo);
+  opacity: .65;
+}
+
+.service-price {
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--indigo);
+  white-space: nowrap;
+}
+
+
+/* ---------- Errors ---------- */
+.booking-error {
+  margin: 1.15rem 0 0;
+  font-size: .92rem;
+  font-weight: 500;
+  color: #b23b2e;
+}
+
+
+/* ---------- Actions ---------- */
+.booking-actions {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.booking-actions-split {
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.booking-next,
+.booking-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background-color: var(--indigo);
+  color: var(--cream);
+  border: 0;
+  border-radius: 999px;
+  padding: .75rem 1.6rem;
+  font-size: .9rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  transition: background-color .2s ease, transform .15s ease;
+}
+
+.booking-next:hover,
+.booking-submit:hover,
+.booking-next:focus-visible,
+.booking-submit:focus-visible {
+  background-color: var(--indigo-dark);
+}
+
+.booking-next:focus-visible,
+.booking-submit:focus-visible,
+.booking-back:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 3px;
+}
+
+.booking-back {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  background: transparent;
+  border: 0;
+  padding: .35rem 0;
+  font-size: .88rem;
+  font-weight: 600;
+  color: var(--indigo);
+  opacity: .75;
+  transition: opacity .2s ease;
+}
+
+.booking-back:hover {
+  opacity: 1;
+}
+
+
+/* ---------- Summary ---------- */
+.booking-summary {
+  border-top: 1px solid rgba(80, 73, 137, .15);
+  border-bottom: 1px solid rgba(80, 73, 137, .15);
+  padding-block: 1.15rem;
+  margin-bottom: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+.summary-label {
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--indigo);
+  opacity: .6;
+  margin: 0 0 .55rem;
+}
+
+.summary-services {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: var(--indigo);
+  margin: 0 0 .35rem;
+}
+
+.summary-total {
+  font-size: .92rem;
+  font-weight: 600;
+  color: var(--indigo);
+  opacity: .8;
+  margin: 0;
+}
+
+
+/* ---------- Contact method tabs ---------- */
+.contact-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 clamp(1.5rem, 3vw, 2rem);
+}
+
+.field-legend {
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--indigo);
+  opacity: .6;
+  padding: 0;
+  margin: 0 0 .85rem;
+}
+
+.method-tabs {
+  display: flex;
+  gap: 2rem;
+  border-bottom: 1px solid rgba(80, 73, 137, .15);
+  margin-bottom: 1.35rem;
+}
+
+.method-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.method-label {
+  display: inline-block;
+  padding: 0 0 .75rem;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  font-size: .92rem;
+  font-weight: 600;
+  color: var(--indigo);
+  opacity: .6;
+  cursor: pointer;
+  transition: opacity .2s ease, border-color .2s ease;
+}
+
+.method-label:hover {
+  opacity: 1;
+}
+
+.method-input:checked + .method-label {
+  opacity: 1;
+  border-bottom-color: var(--indigo);
+}
+
+.method-input:focus-visible + .method-label {
+  outline: 2px solid var(--indigo);
+  outline-offset: 4px;
+}
+
+
+/* ---------- Text / date fields ---------- */
+.field-block {
+  margin-bottom: clamp(1.35rem, 2.5vw, 1.75rem);
+}
+
+.field-block:last-of-type {
+  margin-bottom: 0;
+}
+
+.field-label {
+  display: block;
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--indigo);
+  opacity: .6;
+  margin-bottom: .55rem;
+}
+
+.field-input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid rgba(80, 73, 137, .3);
+  padding: .5rem 0 .65rem;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 1rem;
+  color: var(--indigo);
+  transition: border-color .2s ease;
+  border-radius: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.field-input::placeholder {
+  color: var(--indigo);
+  opacity: .4;
+}
+
+.field-input:focus {
+  outline: none;
+  border-bottom-color: var(--indigo);
+}
+
+.field-input:focus-visible {
+  outline: none;
+}
+
+/* Keep the native date picker icon usable on the flat input */
+.field-input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: .6;
+}
+
+.field-input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+
+/* ---------- Confirmation ---------- */
+.booking-confirmation {
+  text-align: center;
+  max-width: 34rem;
+  margin-inline: auto;
+  padding-block: clamp(2rem, 5vw, 3.5rem);
+}
+
+.confirmation-text {
+  font-size: clamp(1rem, 1.15vw, 1.05rem);
+  line-height: 1.75;
+  color: var(--indigo);
+  opacity: .82;
+  margin: 0 0 1rem;
+  text-wrap: pretty;
+}
+
+.confirmation-text a {
+  color: var(--indigo);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+
+/* ---------- Small screens ---------- */
+@media (max-width: 575.98px) {
+  .service-item {
+    grid-template-columns: auto 1fr;
+    row-gap: .35rem;
+  }
+
+  .service-price {
+    grid-column: 2;
+    font-size: .9rem;
+  }
+
+  .booking-actions {
+    justify-content: stretch;
+  }
+
+  .booking-actions-split {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .booking-next,
+  .booking-submit {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .booking-back {
+    justify-content: center;
+  }
+
+  .method-tabs {
+    gap: 1.5rem;
+  }
+}
+
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .booking-progress-fill,
+  .service-box,
+  .method-label,
+  .field-input,
+  .booking-next,
+  .booking-submit,
+  .booking-back {
+    transition: none;
+  }
+}
+/* ============================================================
+   17. MOBILE POLISH — prevent horizontal scroll
+   Appended last so it cascades over all page-specific rules.
+   ============================================================ */
+
+/* ---- 17.1 Global safety nets ---- */
+html,
+body {
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---- 17.2 Emergency bar: let links & numbers break ---- */
+.emergency-bar p,
+.emergency-bar a {
+  overflow-wrap: break-word;
+}
+
+/* ---- 17.3 Services CTA float: never exceed viewport ---- */
+.services-cta-float {
+  max-width: calc(100vw - 1.5rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- 17.4 Flex children: allow them to shrink below content ---- */
+.services-table tbody td[data-label],
+.service-acc-head,
+.service-acc-name,
+.pillar-list li,
+.pillar-steps li,
+.footer-contact li {
+  min-width: 0;
+}
+
+/* ---- 17.5 Email/URL safety (footer) ---- */
+.footer-contact a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* ---- 17.6 Very small screens (<= 399px): tighten padding ---- */
+@media (max-width: 399.98px) {
+  .emergency-bar {
+    font-size: .82rem;
+    padding-block: .5rem;
+  }
+
+  .emergency-bar .btn-emergency {
+    padding: .4rem .95rem;
+    font-size: .82rem;
+  }
+
+  .hero-portrait {
+    border-width: 7px;
+  }
+
+  .meet-brenda-portrait {
+    border-width: 6px;
+  }
+
+  .pillar-card {
+    padding: 1.25rem;
+  }
+
+  .services-table tbody th,
+  .services-table tbody td {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .services-cta-float {
+    padding: .65rem 1.1rem;
+    font-size: .82rem;
+  }
+
+  .back-to-top {
+    right: .65rem;
+  }
+
+  .whatsapp-float {
+    right: .65rem;
+  }
+
+  .about-cta-title,
+  .page-hero-title,
+  .about-hero-title {
+    font-size: clamp(1.8rem, 6vw, 2.6rem);
+  }
+}
+
+/* ---- 17.7 Services page: back-to-top can't collide with the CTA ---- */
+@media (max-width: 575.98px) {
+  body:has(.services-cta-float) .back-to-top {
+    bottom: 4.75rem;
+  }
+
+  body:has(.services-cta-float) .footer-bottom {
+    padding-bottom: 6rem;
+  }
+}
+/* ============================================================
+   18. CONTACT PAGE — width & overflow guards
+   ============================================================ */
+
+/* The booking column must never stretch beyond a readable width */
+.booking-wrap {
+  width: 100%;
+  max-width: 42rem;
+  margin-inline: auto;
+}
+
+/* Let grid columns shrink below their content size so long service
+   names wrap instead of pushing the row wider than the page */
+.service-item {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+/* Long text wraps at word boundaries rather than forcing width */
+.service-name,
+.service-meta,
+.summary-services,
+.booking-step-heading,
+.confirmation-text {
+  overflow-wrap: anywhere;
+}
+
+/* Mobile: tighter padding, no stray horizontal overflow */
+@media (max-width: 575.98px) {
+  .booking-body {
+    overflow-x: clip;
+  }
+
+  .booking-body .container {
+    padding-inline: 1.25rem;
+  }
+
+  .service-item {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: .35rem;
+  }
+
+  .service-price {
+    grid-column: 2;
+  }
+}
+
+html {
+  overflow-x: clip;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--cream);
+  color: var(--indigo);
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.site-nav {
+  background-color: var(--teal);
+  transition: box-shadow .25s ease;
+}
+
+.site-nav.is-scrolled {
+  box-shadow: 0 6px 20px rgba(80, 73, 137, .16);
+}
+
+.site-nav .navbar-brand {
+  color: var(--indigo);
+  font-weight: 700;
+  letter-spacing: -.01em;
+  font-size: 1.15rem;
+}
+
+.site-nav .navbar-brand .brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--indigo);
+  color: var(--teal);
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: .85rem;
+  margin-right: .55rem;
+}
+
+.site-nav .nav-link {
+  color: var(--indigo);
+  font-weight: 500;
+  opacity: .88;
+  transition: opacity .15s ease;
+}
+
+.site-nav .nav-link:hover,
+.site-nav .nav-link:focus,
+.site-nav .nav-link.is-active {
+  color: var(--indigo);
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+
+.site-nav .navbar-toggler {
+  border-color: var(--indigo);
+  border-radius: .5rem;
+  padding: .3rem .5rem;
+}
+
+.site-nav .navbar-toggler:focus {
+  box-shadow: 0 0 0 .2rem rgba(80, 73, 137, .25);
+}
+
+.site-nav .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23504989' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.btn-book {
+  background-color: var(--indigo);
+  color: var(--cream);
+  font-weight: 600;
+  border: 0;
+  border-radius: 999px;
+  padding: .55rem 1.35rem;
+  transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+
+.btn-book:hover,
+.btn-book:focus-visible {
+  background-color: var(--indigo-dark);
+  color: var(--cream);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(80, 73, 137, .3);
+}
+
+/* ============================================================
+   EMERGENCY BAR
+   ============================================================ */
+.emergency-bar {
+  background-color: var(--indigo);
+  color: var(--cream);
+  font-size: .875rem;
+  padding-block: .65rem;
+}
+
+.emergency-bar strong {
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+
+.emergency-bar a {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: break-word;
+}
+
+.emergency-bar a:hover {
+  color: var(--teal);
+}
+
+.emergency-bar p {
+  overflow-wrap: break-word;
+}
+
+.pulse-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e2725b;
+  margin-right: .5rem;
+  vertical-align: middle;
+  animation: pulse 1.9s infinite;
+}
+
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(226, 114, 91, .65); }
+  70%  { box-shadow: 0 0 0 9px rgba(226, 114, 91, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(226, 114, 91, 0); }
+}
+
+.btn-emergency {
+  background-color: var(--teal);
+  color: var(--indigo);
+  font-weight: 700;
+  border: 0;
+  border-radius: 999px;
+  padding: .45rem 1.15rem;
+  white-space: nowrap;
+  transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+
+.btn-emergency:hover,
+.btn-emergency:focus-visible {
+  background-color: var(--teal-light);
+  color: var(--indigo);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .2);
+}
+
+/* ============================================================
+   PAGE HEADER & BOOKING FORM
+   ============================================================ */
+.page-header {
+  padding-block: clamp(3rem, 6vw, 5rem) clamp(2rem, 4vw, 3rem);
+  text-align: center;
+}
+
+.page-eyebrow {
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--indigo);
+  opacity: .6;
+  margin: 0 0 .9rem;
+}
+
+.page-title {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  color: var(--indigo);
+  font-size: clamp(2.05rem, 4.2vw, 3.1rem);
+  line-height: 1.12;
+  letter-spacing: -.02em;
+  max-width: 22ch;
+  margin: 0 auto 1.35rem;
+}
+
+.page-intro {
+  max-width: 38rem;
+  margin-inline: auto;
+  font-size: clamp(1.05rem, 1.25vw, 1.15rem);
+  line-height: 1.75;
+  color: var(--indigo);
+  opacity: .82;
+}
+
+.booking-body {
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.booking-wrap {
+  width: 100%;
+  max-width: 42rem;
+  margin-inline: auto;
+}
+
+.booking-step-heading {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  color: var(--indigo);
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+  line-height: 1.25;
+  letter-spacing: -.015em;
+  margin: 0 0 .85rem;
+  text-align: center;
+}
+
+.booking-step-note {
+  text-align: center;
+  font-size: .98rem;
+  line-height: 1.65;
+  color: var(--indigo);
+  opacity: .72;
+  max-width: 34rem;
+  margin: 0 auto clamp(1.75rem, 3vw, 2.25rem);
+}
+
+.service-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.service-list > li + li {
+  border-top: 1px solid rgba(80, 73, 137, .15);
+}
+
+.service-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1.15rem;
+  cursor: pointer;
+}
+
+.service-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.service-box {
+  position: relative;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid rgba(80, 73, 137, .45);
+  background-color: transparent;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+
+.service-input:checked + .service-box {
+  border-color: var(--indigo);
+  background-color: var(--indigo);
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fef5ce'%3e%3cpath d='M13.5 4.5l-6.5 7-3.5-3.5' stroke='%23fef5ce' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3e%3c/svg%3e");
+  background-size: 12px 12px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.service-input:focus-visible + .service-box {
+  outline: 2px solid var(--indigo);
+  outline-offset: 3px;
+}
+
+.service-item:hover .service-box {
+  border-color: var(--indigo);
+}
+
+.service-text {
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+  min-width: 0;
+}
+
+.service-name {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  font-size: clamp(1.05rem, 1.4vw, 1.15rem);
+  line-height: 1.35;
+  color: var(--indigo);
+}
+
+.service-meta {
+  font-size: .88rem;
+  line-height: 1.5;
+  color: var(--indigo);
+  opacity: .65;
+}
+
+.service-price {
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--indigo);
+  white-space: nowrap;
+}
+
+.field-block {
+  margin-bottom: clamp(1.35rem, 2.5vw, 1.75rem);
+}
+
+.field-label {
+  display: block;
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--indigo);
+  opacity: .6;
+  margin-bottom: .55rem;
+}
+
+.field-input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid rgba(80, 73, 137, .3);
+  padding: .5rem 0 .65rem;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 1rem;
+  color: var(--indigo);
+  transition: border-color .2s ease;
+  border-radius: 0;
+}
+
+.field-input::placeholder {
+  color: var(--indigo);
+  opacity: .4;
+}
+
+.field-input:focus {
+  outline: none;
+  border-bottom-color: var(--indigo);
+}
+
+.field-input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: .6;
+}
+
+.field-input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+.booking-actions {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.booking-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  background-color: var(--indigo);
+  color: var(--cream);
+  border: 0;
+  border-radius: 999px;
+  padding: .75rem 1.75rem;
+  font-size: .92rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  transition: background-color .2s ease, transform .15s ease;
+}
+
+.booking-submit:hover,
+.booking-submit:focus-visible {
+  background-color: var(--indigo-dark);
+  transform: translateY(-1px);
+}
+
+/* ============================================================
+   FOOTER FLOWER BAND & FOOTER
+   ============================================================ */
+.footer-flower-band {
+  width: 100%;
+  height: clamp(90px, 13vw, 180px);
+  background-image: url("flower.svg");
+  background-repeat: repeat-x;
+  background-position: center center;
+  background-size: auto 170%;
+  opacity: 0.12;
+  pointer-events: none;
+  display: block;
+  margin: 0 0 -1px 0;
+  padding: 0;
+}
+
+.site-footer {
+  background-color: var(--footer-bg);
+  color: var(--footer-text);
+  padding-block: clamp(2.75rem, 6vw, 4.5rem) 0;
+  font-size: .95rem;
+  line-height: 1.6;
+}
+
+.footer-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  color: var(--footer-text);
+  text-decoration: none;
+}
+
+.footer-brand-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--footer-text);
+  color: var(--footer-bg);
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: .95rem;
+  font-weight: 700;
+}
+
+.footer-brand-name {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.footer-heading {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--footer-text);
+  opacity: .7;
+  margin: 0 0 1.1rem;
+}
+
+.footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+}
+
+.footer-list a {
+  color: var(--footer-text);
+  text-decoration: none;
+}
+
+.footer-list a:hover,
+.footer-list a:focus-visible {
+  color: var(--footer-text-bright);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer-emergency {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+}
+
+.footer-emergency-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: .5rem;
+  border-radius: 50%;
+  background-color: #e2725b;
+}
+
+.footer-contact li {
+  display: flex;
+  align-items: flex-start;
+  gap: .65rem;
+  min-width: 0;
+}
+
+.footer-contact i {
+  flex: 0 0 auto;
+  font-size: .9em;
+  line-height: 1.6;
+  color: var(--footer-text);
+  opacity: .65;
+}
+
+.footer-contact a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.footer-bottom {
+  margin-top: clamp(2.25rem, 5vw, 3.5rem);
+  padding-block: 1.25rem 1.5rem;
+  border-top: 1px solid rgba(251, 230, 162, .2);
+}
+
+.footer-copyright {
+  margin: 0;
+  font-size: .82rem;
+  color: var(--footer-text);
+  opacity: .65;
+}
+
+/* ============================================================
+   FLOATING WHATSAPP CTA
+   ============================================================ */
+.whatsapp-float {
+  position: fixed;
+  top: 50%;
+  right: 1.25rem;
+  transform: translateY(-50%);
+  z-index: 1040;
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  text-decoration: none;
+  border-radius: 999px;
+}
+
+.whatsapp-float-label {
+  background-color: var(--indigo);
+  color: var(--cream);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+  line-height: 1;
+  padding: .6rem .95rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(80, 73, 137, .25);
+}
+
+.whatsapp-float-btn {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background-color: #25d366;
+  color: #ffffff;
+  font-size: 1.55rem;
+  box-shadow: 0 8px 22px rgba(37, 211, 102, .38);
+}
+
+@media (max-width: 575.98px) {
+  .service-item {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: .35rem;
+  }
+
+  .service-price {
+    grid-column: 2;
+    font-size: .9rem;
+  }
+
+  .booking-actions {
+    justify-content: stretch;
+  }
+
+  .booking-submit {
+    width: 100%;
+  }
+
+  .whatsapp-float {
+    right: .9rem;
+    gap: 0;
+  }
+
+  .whatsapp-float-label {
+    display: none;
+  }
+
+  .whatsapp-float-btn {
+    width: 48px;
+    height: 48px;
+    font-size: 1.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav,
+  .btn-book,
+  .btn-emergency,
+  .service-box,
+  .field-input,
+  .booking-submit {
+    transition: none;
+  }
+
+  .pulse-dot {
+    animation: none;
+  }
+}

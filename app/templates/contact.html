@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Contact, Sharp Perceptions{% endblock %}
+
+{% block meta_description %}{{ site_settings.contact_meta_description }}{% endblock %}
+
+{% block og_title %}Contact, Sharp Perceptions{% endblock %}
+
+{% block og_description %}{{ site_settings.contact_meta_description }}{% endblock %}
+
+{% block extra_head %}
+  <link rel="stylesheet" href="{% static 'contact.css' %}">
+{% endblock %}
+
+{% block content %}
+  <header class="page-header">
+    <div class="container">
+      <h1 class="page-title">Book a session</h1>
+      <p class="page-intro">
+        Select one or more services to reveal the contact form, then enter a phone number, an email, or both.
+      </p>
+    </div>
+  </header>
+
+  <section class="booking-body">
+    <div class="container">
+      <div class="booking-wrap">
+
+        <form class="booking-form" id="bookingForm" action="{% url 'booking_submit' %}" method="post" novalidate>
+          {% csrf_token %}
+
+          <section class="booking-step" aria-labelledby="servicesHeading">
+            <h2 class="booking-step-heading" id="servicesHeading">
+              {{ site_settings.contact_services_heading }}
+            </h2>
+            <p class="booking-step-note">
+              {{ site_settings.contact_services_note }}
+            </p>
+
+            <ul class="service-list" role="list">
+              {% for service in services %}
+              <li>
+                <label class="service-item">
+                  <input type="checkbox"
+                         class="service-input"
+                         name="service"
+                         value="{{ service.name }}"
+                         data-service-id="{{ service.pk }}">
+                  <span class="service-box" aria-hidden="true"></span>
+                  <span class="service-text">
+                    <span class="service-name">{{ service.name }}</span>
+                  </span>
+                  <span class="service-price">{{ service.pricing }}</span>
+                </label>
+              </li>
+              {% endfor %}
+            </ul>
+          </section>
+
+          <section class="booking-step mt-5" id="reachSection" aria-labelledby="reachHeading" hidden>
+            <h2 class="booking-step-heading" id="reachHeading">
+              {{ site_settings.contact_reach_heading }}
+            </h2>
+            <p class="booking-step-note" id="selectedSummary"></p>
+
+            <div class="field-block">
+              <label for="phoneInput" class="field-label">{{ site_settings.contact_phone_label }}</label>
+              <input type="tel"
+                     id="phoneInput"
+                     name="phone"
+                     class="field-input"
+                     autocomplete="tel"
+                     placeholder="{{ site_settings.contact_phone_placeholder }}">
+            </div>
+
+            <div class="field-block">
+              <label for="emailInput" class="field-label">{{ site_settings.contact_email_label }}</label>
+              <input type="email"
+                     id="emailInput"
+                     name="email"
+                     class="field-input"
+                     autocomplete="email"
+                     placeholder="{{ site_settings.contact_email_placeholder }}">
+            </div>
+
+            <p class="booking-error" id="formError" role="alert" hidden></p>
+
+            <div class="booking-actions">
+              <button class="booking-submit" type="submit">
+                {{ site_settings.contact_submit_label }}
+              </button>
+            </div>
+          </section>
+
+        </form>
+
+        <section class="booking-confirmation" id="confirmationBox" aria-live="polite" hidden>
+          <h2 class="booking-step-heading" id="confirmationHeading">{{ site_settings.contact_confirmation_heading }}</h2>
+          <p class="confirmation-text" id="confirmationSummary"></p>
+          <p class="confirmation-text">
+            {{ site_settings.contact_confirmation_followup }}
+            <a href="tel:{{ site_settings.phone_link }}">{{ site_settings.phone_display }}</a>.
+          </p>
+        </section>
+
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block extra_scripts %}
+  <script>
+    (function () {
+      const form = document.getElementById('bookingForm');
+      const checkboxes = Array.from(form.querySelectorAll('.service-input'));
+      const reachSection = document.getElementById('reachSection');
+      const selectedSummary = document.getElementById('selectedSummary');
+      const phoneInput = document.getElementById('phoneInput');
+      const emailInput = document.getElementById('emailInput');
+      const formError = document.getElementById('formError');
+      const confirmationBox = document.getElementById('confirmationBox');
+      const confirmationSummary = document.getElementById('confirmationSummary');
+      const csrfInput = form.querySelector('input[name="csrfmiddlewaretoken"]');
+
+      function getSelected() {
+        return checkboxes.filter((cb) => cb.checked);
+      }
+
+      function syncVisibility() {
+        const chosen = getSelected();
+        if (!chosen.length) {
+          reachSection.hidden = true;
+          formError.hidden = true;
+          formError.textContent = '';
+          return;
+        }
+
+        reachSection.hidden = false;
+        const names = chosen.map((cb) => cb.value).join(', ');
+        selectedSummary.textContent = `Selected: ${names}`;
+      }
+
+      checkboxes.forEach((cb) => {
+        cb.addEventListener('change', syncVisibility);
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        formError.hidden = true;
+        formError.textContent = '';
+
+        const chosen = getSelected();
+        if (!chosen.length) {
+          reachSection.hidden = true;
+          return;
+        }
+
+        const phone = phoneInput.value.trim();
+        const email = emailInput.value.trim();
+
+        if (!phone && !email) {
+          formError.textContent = 'Enter a phone number, an email address, or both.';
+          formError.hidden = false;
+          phoneInput.focus();
+          return;
+        }
+
+        if (phone && !/^[+0-9()\s-]{7,}$/.test(phone)) {
+          formError.textContent = 'Enter a valid phone number.';
+          formError.hidden = false;
+          phoneInput.focus();
+          return;
+        }
+
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          formError.textContent = 'Enter a valid email address.';
+          formError.hidden = false;
+          emailInput.focus();
+          return;
+        }
+
+        const payload = new URLSearchParams();
+        chosen.forEach((cb) => {
+          payload.append('service', cb.value);
+          if (cb.dataset.serviceId) {
+            payload.append('service_id', cb.dataset.serviceId);
+          }
+        });
+        payload.append('phone', phone);
+        payload.append('email', email);
+
+        try {
+          const response = await fetch(form.action, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/x-www-form-urlencoded',
+              'X-CSRFToken': csrfInput ? csrfInput.value : '',
+            },
+            body: payload.toString(),
+          });
+          const data = await response.json();
+          if (!response.ok || !data.ok) {
+            formError.textContent = data.error || 'Could not submit request.';
+            formError.hidden = false;
+            return;
+          }
+
+          confirmationSummary.textContent = data.summary;
+          form.hidden = true;
+          confirmationBox.hidden = false;
+        } catch (err) {
+          const contacts = [phone, email].filter(Boolean).join(' · ');
+          const names = chosen.map((cb) => cb.value).join(', ');
+          confirmationSummary.textContent = `${names}, we will reach out via ${contacts}.`;
+          form.hidden = true;
+          confirmationBox.hidden = false;
+        }
+      });
+
+      syncVisibility();
+    })();
+  </script>
+{% endblock %}

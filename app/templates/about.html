@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}About Us, Sharp Perceptions{% endblock %}
+
+{% block meta_description %}{{ site_settings.about_meta_description }}{% endblock %}
+
+{% block og_title %}About Us, Sharp Perceptions{% endblock %}
+
+{% block og_description %}{{ site_settings.about_meta_description }}{% endblock %}
+
+{% block content %}
+  <header class="about-hero">
+    <div class="container">
+      <h1 class="about-hero-title">{{ site_settings.about_hero_title }}</h1>
+      <p class="about-hero-subtext">{{ site_settings.about_hero_subtext }}</p>
+    </div>
+  </header>
+
+  <section class="about-intro" aria-labelledby="about-intro-title">
+    <div class="container">
+      <div class="about-intro-inner">
+        <h2 id="about-intro-title" class="about-intro-title">{{ site_settings.about_intro_title }}</h2>
+        <p class="about-intro-text">{{ site_settings.about_intro_text }}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-pillars" aria-labelledby="pillars-title">
+    <div class="container">
+
+      <h2 id="pillars-title" class="visually-hidden">
+        {{ site_settings.about_pillars_sr_title }}
+      </h2>
+
+      <div class="row g-4">
+        {% for pillar in pillars %}
+        <div class="col-md-6 col-lg-4">
+          <div class="pillar-card">
+            <span class="pillar-icon" aria-hidden="true">
+              <i class="bi {{ pillar.icon_class }}"></i>
+            </span>
+            <h3 class="pillar-title">{{ pillar.title }}</h3>
+            {% if pillar.description %}
+            <p class="pillar-text">{{ pillar.description }}</p>
+            {% endif %}
+            {% if pillar.is_ordered_steps %}
+            <ol class="pillar-steps">
+              {% for item in pillar.active_items %}
+              <li>{% if item.lead_text %}<strong>{{ item.lead_text }}</strong> {% endif %}{{ item.body_text }}</li>
+              {% endfor %}
+            </ol>
+            {% else %}
+            <ul class="pillar-list">
+              {% for item in pillar.active_items %}
+              <li>{% if item.lead_text %}<strong>{{ item.lead_text }}</strong> {% endif %}{{ item.body_text }}</li>
+              {% endfor %}
+            </ul>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+    </div>
+  </section>
+
+  <section class="meet-brenda" aria-labelledby="brenda-title">
+    <div class="container">
+
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-lg-7">
+          <h2 id="brenda-title" class="meet-brenda-title">{{ site_settings.brenda_title }}</h2>
+          <p class="meet-brenda-tagline">{{ site_settings.brenda_tagline }}</p>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="meet-brenda-portrait" data-slide-in>
+            {% if site_settings.brenda_image %}
+            <img
+              src="{{ site_settings.brenda_image.url }}"
+              alt="{{ site_settings.brenda_image_alt }}"
+              loading="lazy"
+              onerror="this.style.display='none'; this.closest('.meet-brenda-portrait').classList.add('no-img');">
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <div class="meet-brenda-copy">
+        <p>{{ site_settings.brenda_copy_one }}</p>
+        <p>{{ site_settings.brenda_copy_two }}</p>
+        <p>{{ site_settings.brenda_copy_three }}</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="about-cta" aria-labelledby="about-cta-title">
+    <div class="container">
+      <h2 id="about-cta-title" class="about-cta-title">Ready to begin?</h2>
+      <p class="about-cta-text">
+        A short, no-pressure conversation is all it takes to find out whether
+        we are the right fit.
+      </p>
+      <a class="btn-about-cta" href="{% url 'contact' %}">
+        Book a Session <i class="bi bi-arrow-right" aria-hidden="true"></i>
+      </a>
+    </div>
+  </section>
+{% endblock %}
