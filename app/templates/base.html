@@ -5,8 +5,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Sharp Perceptions, Best Clinical Psychologist, Self-Development &amp; Counselling in Westlands, Nairobi | Brenda Jepkorir Sharp{% endblock %}</title>
-  <meta name="description" content="{% block meta_description %}{{ site_settings.meta_description|default:'Brenda Jepkorir Sharp offers premier clinical psychology, self-development, and counselling services in Westlands, Nairobi, Kenya. Evidence-based therapy and holistic personal growth.' }}{% endblock %}">
-  <meta name="keywords" content="{% block meta_keywords %}Brenda Jepkorir Sharp, Brenda Sharp, clinical psychologist Nairobi, best psychologist Westlands, self development Nairobi, counselling Westlands Nairobi, personal development counselling Kenya, clinical psychology services Nairobi, Sharp Perceptions{% endblock %}">
+  <meta name="description" content="{% block meta_description %}{{ site_settings.meta_description|default:'Brenda Jepkorir Sharp offers premier, self-development, and counselling services in Westlands, Nairobi, Kenya. Evidence-based therapy and holistic personal growth.' }}{% endblock %}">
+  <meta name="keywords" content="{% block meta_keywords %}Brenda Jepkorir Sharp, Brenda Sharp, clinical psychologist Nairobi, best psychologist Westlands, self development Nairobi, counselling Westlands Nairobi, personal development counselling Kenya,  services Nairobi, Sharp Perceptions{% endblock %}">
   <meta name="author" content="Brenda Jepkorir Sharp">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="googlebot" content="index, follow">
@@ -27,20 +27,20 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Sharp Perceptions">
   <meta property="og:locale" content="en_KE">
-  <meta property="og:title" content="{% block og_title %}Sharp Perceptions, Clinical Psychology, Self-Development &amp; Counselling in Westlands, Nairobi | Brenda Jepkorir Sharp{% endblock %}">
-  <meta property="og:description" content="{% block og_description %}{{ site_settings.meta_description|default:'Brenda Jepkorir Sharp offers premier clinical psychology, self-development, and counselling services in Westlands, Nairobi, Kenya. Evidence-based therapy and holistic personal growth.' }}{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}Sharp Perceptions,Self-Development &amp; Counselling in Westlands, Nairobi | Brenda Jepkorir Sharp{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{{ site_settings.meta_description|default:'Brenda Jepkorir Sharp offers premier, self-development, and counselling services in Westlands, Nairobi, Kenya. Evidence-based therapy and holistic personal growth.' }}{% endblock %}">
   <meta property="og:url" content="{{ canonical_url|default:request.build_absolute_uri }}">
   {% if site_settings.logo_image %}
   <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ site_settings.logo_image.url }}">
-  <meta property="og:image:alt" content="{{ site_settings.logo_alt|default:'Sharp Perceptions, Brenda Jepkorir Sharp Clinical Psychology, Self-Development & Counselling' }}">
+  <meta property="og:image:alt" content="{{ site_settings.logo_alt|default:'Sharp Perceptions, Brenda Jepkorir Sharp, Self-Development & Counselling' }}">
   {% else %}
   <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'favicon.png' %}">
   {% endif %}
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{% block twitter_title %}Sharp Perceptions, Clinical Psychology, Self-Development &amp; Counselling in Westlands, Nairobi | Brenda Jepkorir Sharp{% endblock %}">
-  <meta name="twitter:description" content="{% block twitter_description %}{{ site_settings.meta_description|default:'Brenda Jepkorir Sharp offers premier clinical psychology, self-development, and counselling services in Westlands, Nairobi, Kenya.' }}{% endblock %}">
+  <meta name="twitter:title" content="{% block twitter_title %}Sharp Perceptions,Self-Development &amp; Counselling in Westlands, Nairobi | Brenda Jepkorir Sharp{% endblock %}">
+  <meta name="twitter:description" content="{% block twitter_description %}{{ site_settings.meta_description|default:'Brenda Jepkorir Sharp offers premier, self-development, and counselling services in Westlands, Nairobi, Kenya.' }}{% endblock %}">
   {% if site_settings.logo_image %}
   <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{{ site_settings.logo_image.url }}">
   {% else %}
@@ -146,8 +146,8 @@
         "@type": ["MedicalBusiness", "Psychologist", "LocalBusiness"],
         "@id": "{{ request.scheme }}://{{ request.get_host }}/#organization",
         "name": "Sharp Perceptions",
-        "alternateName": "Sharp Perceptions Clinical Psychology, Self-Development & Counselling",
-        "description": "{{ site_settings.meta_description|default:'Brenda Jepkorir Sharp offers premier clinical psychology, self-development, and counselling services in Westlands, Nairobi, Kenya.'|escapejs }}",
+        "alternateName": "Sharp Perceptions, Self-Development & Counselling",
+        "description": "{{ site_settings.meta_description|default:'Brenda Jepkorir Sharp offers premier, self-development, and counselling services in Westlands, Nairobi, Kenya.'|escapejs }}",
         "url": "{{ request.scheme }}://{{ request.get_host }}/",
         "logo": "{% if site_settings.logo_image %}{{ request.scheme }}://{{ request.get_host }}{{ site_settings.logo_image.url }}{% else %}{{ request.scheme }}://{{ request.get_host }}{% static 'favicon.png' %}{% endif %}",
         "image": "{% if site_settings.logo_image %}{{ request.scheme }}://{{ request.get_host }}{{ site_settings.logo_image.url }}{% else %}{{ request.scheme }}://{{ request.get_host }}{% static 'favicon.png' %}{% endif %}",
@@ -186,13 +186,13 @@
         ],
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
-          "name": "Clinical Psychology, Self-Development & Counselling Services",
+          "name": ", Self-Development & Counselling Services",
           "itemListElement": [
             {
               "@type": "Offer",
               "itemOffered": {
                 "@type": "Service",
-                "name": "Clinical Psychology Therapy"
+                "name": " Therapy"
               }
             },
             {
@@ -240,7 +240,7 @@
           "name": "University of Nairobi"
         },
         "knowsAbout": [
-          "Clinical Psychology",
+          "",
           "Self-Development",
           "Personal Development Counselling",
           "Counselling Psychology",
