@@ -55,6 +55,22 @@
   <link rel="stylesheet" href="{% static 'styles.css' %}">
 
 <style>
+  .brand-logo {
+    height: 32px;
+    max-height: 32px;
+    width: auto;
+    max-width: 140px;
+    object-fit: contain;
+    display: inline-block;
+  }
+  .footer-brand-logo {
+    height: 28px;
+    max-height: 28px;
+    width: auto;
+    max-width: 120px;
+    object-fit: contain;
+    display: inline-block;
+  }
   .cookie-banner {
     position: fixed;
     bottom: 0;
@@ -246,7 +262,7 @@
     <div class="container">
       <a class="navbar-brand d-flex align-items-center" href="{% url 'index' %}">
         {% if site_settings.logo_image %}
-        <img src="{{ site_settings.logo_image.url }}" alt="{{ site_settings.logo_alt }}" class="brand-logo me-2" loading="eager">
+        <img src="{{ site_settings.logo_image.url }}" alt="{{ site_settings.logo_alt }}" class="brand-logo me-2" height="32" loading="eager">
         {% endif %}
         Sharp Perceptions
       </a>
@@ -308,7 +324,7 @@
           <div class="footer-brand">
             <a class="footer-brand-link" href="{% url 'index' %}">
               {% if site_settings.logo_image %}
-              <img src="{{ site_settings.logo_image.url }}" alt="{{ site_settings.logo_alt }}" class="footer-brand-logo me-2" aria-hidden="true">
+              <img src="{{ site_settings.logo_image.url }}" alt="{{ site_settings.logo_alt }}" class="footer-brand-logo me-2" height="28" aria-hidden="true">
               {% endif %}
               <span class="footer-brand-name">Sharp Perceptions</span>
             </a>
