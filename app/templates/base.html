@@ -4,9 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Sharp Perceptions, Best Clinical Psychologist, Self-Development &amp; Counselling in Westlands, Nairobi | Brenda Jepkorir Sharp{% endblock %}</title>
+  <title>{% block title %}Sharp Perceptions, Best Psychologist, Self-Development &amp; Counselling in Westlands, Nairobi | Brenda Jepkorir Sharp{% endblock %}</title>
   <meta name="description" content="{% block meta_description %}{{ site_settings.meta_description|default:'Brenda Jepkorir Sharp offers premier, self-development, and counselling services in Westlands, Nairobi, Kenya. Evidence-based therapy and holistic personal growth.' }}{% endblock %}">
-  <meta name="keywords" content="{% block meta_keywords %}Brenda Jepkorir Sharp, Brenda Sharp, clinical psychologist Nairobi, best psychologist Westlands, self development Nairobi, counselling Westlands Nairobi, personal development counselling Kenya,  services Nairobi, Sharp Perceptions{% endblock %}">
+  <meta name="keywords" content="{% block meta_keywords %}Brenda Jepkorir Sharp, Brenda Sharp, psychologist Nairobi, best psychologist Westlands, self development Nairobi, counselling Westlands Nairobi, personal development counselling Kenya,  services Nairobi, Sharp Perceptions{% endblock %}">
   <meta name="author" content="Brenda Jepkorir Sharp">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="googlebot" content="index, follow">
@@ -153,7 +153,7 @@
         "image": "{% if site_settings.logo_image %}{{ request.scheme }}://{{ request.get_host }}{{ site_settings.logo_image.url }}{% else %}{{ request.scheme }}://{{ request.get_host }}{% static 'favicon.png' %}{% endif %}",
         "telephone": "{{ site_settings.phone_link|default:'+254722178177'|escapejs }}",
         "email": "{{ site_settings.email|default:'hello@sharpperceptions.co.ke'|escapejs }}",
-        "medicalSpecialty": "ClinicalPsychology",
+        "medicalSpecialty": "Psychology",
         "priceRange": "$$",
         "founder": {
           "@id": "{{ request.scheme }}://{{ request.get_host }}/#founder"
@@ -231,7 +231,7 @@
         "@id": "{{ request.scheme }}://{{ request.get_host }}/#founder",
         "name": "Brenda Jepkorir Sharp",
         "alternateName": "Brenda Sharp",
-        "jobTitle": "Clinical Psychologist, Counsellor & Self-Development Practitioner",
+        "jobTitle": "Psychologist, Counsellor & Self-Development Practitioner",
         "worksFor": {
           "@id": "{{ request.scheme }}://{{ request.get_host }}/#organization"
         },
