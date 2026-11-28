@@ -185,8 +185,8 @@ class FAQItemAdmin(admin.ModelAdmin):
 
 @admin.register(BookingRequest)
 class BookingRequestAdmin(admin.ModelAdmin):
-    list_display = ("id", "services_snapshot", "phone", "email", "created_at")
-    search_fields = ("services_snapshot", "phone", "email")
+    list_display = ("id", "service_names_snapshot", "phone", "email", "created_at")
+    search_fields = ("service_names_snapshot", "phone", "email")
     list_filter = ("created_at",)
     readonly_fields = ("created_at",)
     ordering = ("-created_at",)
