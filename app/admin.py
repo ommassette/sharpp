@@ -9,6 +9,7 @@ from .models import (
     Service,
     SiteSettings,
     Testimonial,
+    BookingRequest,
 )
 
 logger = logging.getLogger(__name__)
@@ -180,3 +181,12 @@ class FAQItemAdmin(admin.ModelAdmin):
     search_fields = ("question", "answer")
     list_filter = ("is_active", "is_open_by_default")
     prepopulated_fields = {"slug": ("question",)}
+
+
+@admin.register(BookingRequest)
+class BookingRequestAdmin(admin.ModelAdmin):
+    list_display = ("id", "services_snapshot", "phone", "email", "created_at")
+    search_fields = ("services_snapshot", "phone", "email")
+    list_filter = ("created_at",)
+    readonly_fields = ("created_at",)
+    ordering = ("-created_at",)
