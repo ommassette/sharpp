@@ -18,7 +18,6 @@ sitemaps = {
 }
 
 urlpatterns = [
-    path("admin/", admin.site.urls),
     path("", index_view, name="index"),
     path("about/", about_view, name="about"),
     path("services/", services_view, name="services"),

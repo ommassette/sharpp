@@ -1,6 +1,8 @@
 import os
 from pathlib import Path
 from dotenv import load_dotenv
+import os
+from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -141,10 +143,15 @@ AUTHENTICATION_BACKENDS = [
     'django.contrib.auth.backends.ModelBackend',
 ]
 
-LOGIN_REDIRECT_URL = '/'
-LOGOUT_REDIRECT_URL = '/admin/login/'
-LOGIN_URL = '/admin/login/'
-LOGOUT_URL = '/admin/logout/'
+
+ADMIN_URL = os.environ.get("ADMIN_URL")
+if not ADMIN_URL:
+    raise ImproperlyConfigured("ADMIN_URL environment variable is required.")
+
+LOGIN_REDIRECT_URL = "/"
+LOGIN_URL = f"/{ADMIN_URL}login/"
+LOGOUT_URL = f"/{ADMIN_URL}logout/"
+LOGOUT_REDIRECT_URL = f"/{ADMIN_URL}login/"
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.environ.get('MEDIA_ROOT')
